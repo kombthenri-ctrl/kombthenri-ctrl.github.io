@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Échecs en ligne gratuit – Jouez contre l'ordinateur</title>
+<meta name="description" content="Jouez aux échecs gratuitement contre l'ordinateur, 4 niveaux de difficulté, indice et annulation de coup. Sans inscription.">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4532726548778193" crossorigin="anonymous"></script>
+
+<style>
+:root{--bg:#1c2622;--panel:#26332e;--ink:#eef0e6;--mute:#9db0a4;--light:#dfe5d6;--dark:#5d7f69;--sel:#e9c46a;--acc:#e9c46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:1.5rem;margin:6px 0 2px;letter-spacing:.2px}
+.sub{color:var(--mute);margin:0 0 10px;font-size:.95rem}
+.ad{margin:10px 0;min-height:90px;background:#ffffff08;border:1px dashed #ffffff22;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--mute);font:12px system-ui;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
+select,button{font:600 .95rem system-ui;background:var(--panel);color:var(--ink);border:1px solid #ffffff2a;border-radius:8px;padding:9px 12px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,.sq:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#status{font:600 1rem system-ui;min-height:1.5em;margin:6px 2px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;border:6px solid #3a2c22;border-radius:6px;overflow:hidden;user-select:none;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font-size:min(9vw,50px);line-height:1;cursor:pointer}
+.sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.sq.last{box-shadow:inset 0 0 0 100px #e9c46a55}
+.sq.sel{box-shadow:inset 0 0 0 100px #e9c46aaa}
+.sq.hint{box-shadow:inset 0 0 0 4px #3aa0ff}
+.sq.chk{box-shadow:inset 0 0 0 100px #e5484d99}
+.sq.dot::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#1c262266}
+.sq.cap::after{width:88%;height:88%;background:none;border:4px solid #1c262266}
+.w{color:#fffdf5;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 1px #000}
+.b{color:#15191a;text-shadow:0 0 1px #fff8}
+.crd{position:absolute;font:600 10px system-ui;opacity:.7;color:#26332e}
+.crd.r{top:2px;left:3px}.crd.f{bottom:1px;right:3px}
+.txt{color:var(--mute);font-size:.92rem;margin-top:22px}
+.txt h2{font-size:1.05rem;color:var(--ink)}
+footer{margin-top:20px;font:.8rem system-ui;color:var(--mute)}footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Échecs gratuit contre l'ordinateur</h1>
+  <p class="sub">Jouez les blancs contre l'ordinateur. Aucune inscription, gratuit.</p>
+
+  <div class="bar">
+    <label>Niveau
+      <select id="lvl" aria-label="Niveau">
+        <option value="1">1 – Facile</option>
+        <option value="2" selected>2 – Moyen</option>
+        <option value="3">3 – Difficile</option>
+        <option value="4">4 – Expert</option>
+      </select>
+    </label>
+    <div style="display:flex;gap:6px">
+      <button id="hint">Indice</button>
+      <button id="undo">Annuler</button>
+      <button id="restart">Recommencer</button>
+    </div>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="board" role="grid" aria-label="Échiquier"></div>
+
+  <section class="txt">
+    <h2>Comment jouer</h2>
+    <p>Touchez une pièce pour voir ses déplacements possibles, puis touchez la case de destination. Le roque, la prise en passant et la promotion en dame sont gérés. Utilisez « Indice » si vous êtes bloqué et « Annuler » pour reprendre votre dernier coup.</p>
+    <h2>Quatre niveaux de difficulté</h2>
+    <p>Le niveau 1 (Facile) convient aux premières parties : l'ordinateur fait des erreurs. Le niveau 2 (Moyen) joue des coups raisonnables. Les niveaux 3 (Difficile) et 4 (Expert) calculent plus loin et punissent les pièces laissées sans protection. Changez de niveau à tout moment avec le menu au-dessus de l'échiquier.</p>
+    <h2>Progresser aux échecs</h2>
+    <p>Vous débutez ? Commencez par les <a href="/regles.html">règles du jeu</a>, puis découvrez les <a href="/ouvertures.html">principales ouvertures</a>. Pour gagner des pièces, apprenez les <a href="/tactiques.html">tactiques</a> comme la fourchette ou le clouage. Et pour conclure une partie, travaillez les <a href="/finales.html">finales</a>.</p>
+  </section>
+  <footer><a href="/">Jouer</a> · <a href="/regles.html">Règles</a> · <a href="/ouvertures.html">Ouvertures</a> · <a href="/tactiques.html">Tactiques</a> · <a href="/finales.html">Finales</a> · <a href="/confidentialite.html">Confidentialité</a> · <a href="/contact.html">Contact</a></footer>
+</div>
+
+<script>
+const G={w:{P:'♟︎',N:'♞︎',B:'♝︎',R:'♜︎',Q:'♛︎',K:'♚︎'}};
+const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+const isW=p=>p===p.toUpperCase();
+const colr=p=>isW(p)?'w':'b';
+function init(){const b=[];for(const ch of START){if(ch==='/')continue;if(/\d/.test(ch))for(let i=0;i<+ch;i++)b.push('');else b.push(ch)}return{b,t:'w',c:{K:1,Q:1,k:1,q:1},ep:-1}}
+
+const DIRS={n:[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],k:[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],b:[[-1,-1],[-1,1],[1,-1],[1,1]],r:[[-1,0],[1,0],[0,-1],[0,1]]};
+DIRS.q=DIRS.b.concat(DIRS.r);
+
+function attacked(b,sq,by){
+  const r=sq>>3,f=sq&7;
+  const pr=by==='w'?r+1:r-1;
+  if(pr>=0&&pr<8)for(const df of[-1,1]){const x=f+df;if(x>=0&&x<8){const p=b[pr*8+x];if(p&&p.toLowerCase()==='p'&&colr(p)===by)return true}}
+  for(const k of['n','k'])for(const[dr,df]of DIRS[k]){const nr=r+dr,nf=f+df;if(nr<0||nr>7||nf<0||nf>7)continue;const p=b[nr*8+nf];if(p&&p.toLowerCase()===k&&colr(p)===by)return true}
+  for(const k of['b','r'])for(const[dr,df]of DIRS[k]){let nr=r+dr,nf=f+df;while(nr>=0&&nr<8&&nf>=0&&nf<8){const p=b[nr*8+nf];if(p){if(colr(p)===by&&(p.toLowerCase()===k||p.toLowerCase()==='q'))return true;break}nr+=dr;nf+=df}}
+  return false;
+}
+function gen(s){
+  const{b,t,c,ep}=s,out=[],opp=t==='w'?'b':'w';
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!p||colr(p)!==t)continue;
+    const r=i>>3,f=i&7,k=p.toLowerCase();
+    if(k==='p'){
+      const d=t==='w'?-1:1,st=t==='w'?6:1,pr=t==='w'?0:7,r1=r+d;
+      if(r1<0||r1>7)continue;
+      const add=to=>out.push({f:i,t:to,p:(to>>3)===pr});
+      if(!b[r1*8+f]){add(r1*8+f);if(r===st&&!b[(r+2*d)*8+f])out.push({f:i,t:(r+2*d)*8+f,dp:1})}
+      for(const df of[-1,1]){const x=f+df;if(x<0||x>7)continue;const to=r1*8+x;
+        if(b[to]&&colr(b[to])!==t)add(to);else if(to===ep)out.push({f:i,t:to,ep:1})}
+    }else if(k==='n'||k==='k'){
+      for(const[dr,df]of DIRS[k]){const nr=r+dr,nf=f+df;if(nr<0||nr>7||nf<0||nf>7)continue;const to=nr*8+nf;if(!b[to]||colr(b[to])!==t)out.push({f:i,t:to})}
+      if(k==='k'){
+        const base=t==='w'?56:0,K=t==='w'?'K':'k',Q=t==='w'?'Q':'q';
+        if(i===base+4&&!attacked(b,i,opp)){
+          if(c[K]&&!b[base+5]&&!b[base+6]&&!attacked(b,base+5,opp)&&!attacked(b,base+6,opp))out.push({f:i,t:base+6});
+          if(c[Q]&&!b[base+3]&&!b[base+2]&&!b[base+1]&&!attacked(b,base+3,opp)&&!attacked(b,base+2,opp))out.push({f:i,t:base+2});
+        }
+      }
+    }else{
+      for(const[dr,df]of DIRS[k]){let nr=r+dr,nf=f+df;
+        while(nr>=0&&nr<8&&nf>=0&&nf<8){const to=nr*8+nf;
+          if(!b[to])out.push({f:i,t:to});else{if(colr(b[to])!==t)out.push({f:i,t:to});break}
+          nr+=dr;nf+=df}}
+    }
+  }
+  return out;
+}
+function apply(s,m){
+  const b=s.b.slice(),c={...s.c};let p=b[m.f];const k=p.toLowerCase();
+  const cap=b[m.t];
+  b[m.t]=p;b[m.f]='';
+  if(m.ep)b[(m.f>>3)*8+(m.t&7)]='';
+  if(m.p)b[m.t]=s.t==='w'?'Q':'q';
+  if(k==='k'&&Math.abs((m.t&7)-(m.f&7))===2){
+    if(m.t>m.f){b[m.t-1]=b[m.t+1];b[m.t+1]=''}else{b[m.t+1]=b[m.t-2];b[m.t-2]=''}
+  }
+  if(k==='k'){if(s.t==='w'){c.K=0;c.Q=0}else{c.k=0;c.q=0}}
+  for(const q of[m.f,m.t]){if(q===63)c.K=0;if(q===56)c.Q=0;if(q===7)c.k=0;if(q===0)c.q=0}
+  return{b,t:s.t==='w'?'b':'w',c,ep:m.dp?(m.f+m.t)/2:-1,cap};
+}
+const kingSq=(b,t)=>b.indexOf(t==='w'?'K':'k');
+const inCheck=(s,t)=>attacked(s.b,kingSq(s.b,t),t==='w'?'b':'w');
+function legal(s){return gen(s).filter(m=>!inCheck(apply(s,m),s.t))}
+
+function evalS(s){
+  let v=0;
+  for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const k=p.toLowerCase(),w=isW(p);
+    const r=i>>3,f=i&7;let x=VAL[k];
+    const cen=(3.5-Math.abs(r-3.5)+3.5-Math.abs(f-3.5));
+    if(k==='p')x+=(w?6-r:r-1)*6+cen*2;else if(k!=='k'&&k!=='r'&&k!=='q')x+=cen*4;
+    v+=w?x:-x}
+  return s.t==='w'?v:-v;
+}
+function search(s,d,a,b){
+  if(d===0)return evalS(s);
+  const ms=gen(s);
+  ms.sort((x,y)=>(s.b[y.t]?1:0)-(s.b[x.t]?1:0));
+  let best=-1e6;
+  for(const m of ms){
+    if(s.b[m.t]&&s.b[m.t].toLowerCase()==='k')return 99999+d;
+    const sc=-search(apply(s,m),d-1,-b,-a);
+    if(sc>best)best=sc;if(best>a)a=best;if(a>=b)break;
+  }
+  return best;
+}
+function bestMove(s,depth,noise=0){
+  const ms=legal(s);let best=null,bs=-1e9;
+  ms.sort(()=>Math.random()-.5);
+  for(const m of ms){
+    const sc=-search(apply(s,m),depth-1,-1e6,1e6)+Math.random()*noise;
+    if(sc>bs){bs=sc;best=m}
+  }
+  return best;
+}
+function aiMove(s,lvl){
+  const ms=legal(s);
+  if(lvl===1){const caps=ms.filter(m=>s.b[m.t]);return (caps.length&&Math.random()<.4?caps:ms)[Math.floor(Math.random()*(caps.length&&Math.random()<.4?caps.length:ms.length))]||ms[0]}
+  if(lvl===2)return bestMove(s,1,60);
+  if(lvl===3)return bestMove(s,2,10);
+  return bestMove(s,3,3);
+}
+
+/* ---------- UI ---------- */
+let S,hist,sel=null,targets=[],last=null,hintMv=null,busy=false,over=false;
+const el=document.getElementById('board'),st=document.getElementById('status');
+const sqName=i=>'abcdefgh'[i&7]+(8-(i>>3));
+
+function draw(){
+  el.innerHTML='';
+  const chkSq=inCheck(S,S.t)?kingSq(S.b,S.t):-1;
+  for(let i=0;i<64;i++){
+    const d=document.createElement('div'),r=i>>3,f=i&7,p=S.b[i];
+    d.className='sq '+((r+f)%2?'d':'l');
+    if(last&&(i===last.f||i===last.t))d.classList.add('last');
+    if(i===sel)d.classList.add('sel');
+    if(hintMv&&(i===hintMv.f||i===hintMv.t))d.classList.add('hint');
+    if(i===chkSq)d.classList.add('chk');
+    if(targets.includes(i))d.classList.add(p?'cap':'dot');
+    d.tabIndex=0;d.setAttribute('aria-label',sqName(i)+(p?' '+p:''));
+    if(p){const s=document.createElement('span');s.className=isW(p)?'w':'b';s.textContent=G.w[p.toUpperCase()];d.appendChild(s)}
+    if(f===0){const e=document.createElement('i');e.className='crd r';e.textContent=8-r;d.appendChild(e)}
+    if(r===7){const e=document.createElement('i');e.className='crd f';e.textContent='abcdefgh'[f];d.appendChild(e)}
+    d.onclick=()=>click(i);
+    d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click(i)}};
+    el.appendChild(d);
+  }
+}
+function status(){
+  const ms=legal(S),chk=inCheck(S,S.t);
+  if(!ms.length){over=true;st.textContent=chk?(S.t==='w'?'Échec et mat – l\'ordinateur gagne.':'Échec et mat – vous avez gagné !'):'Pat – partie nulle.';return}
+  over=false;st.textContent=(S.t==='w'?'À vous de jouer':'L\'ordinateur réfléchit…')+(chk?' – Échec !':'');
+}
+function play(m){
+  hist.push({S,last});
+  last=m;S=apply(S,m);sel=null;targets=[];hintMv=null;
+  draw();status();
+}
+function click(i){
+  if(busy||over||S.t!=='w')return;
+  const p=S.b[i];
+  if(sel!==null&&targets.includes(i)){
+    const m=legal(S).find(x=>x.f===sel&&x.t===i);
+    play(m);
+    if(!over){busy=true;setTimeout(()=>{const lv=+document.getElementById('lvl').value;const am=aiMove(S,lv);if(am)play(am);busy=false},60)}
+    return;
+  }
+  if(p&&isW(p)){sel=i;targets=legal(S).filter(m=>m.f===i).map(m=>m.t)}else{sel=null;targets=[]}
+  draw();
+}
+function newGame(){S=init();hist=[];sel=null;targets=[];last=null;hintMv=null;busy=false;draw();status()}
+document.getElementById('restart').onclick=newGame;
+document.getElementById('undo').onclick=()=>{
+  if(busy||!hist.length)return;
+  const n=S.t==='w'?2:1;
+  for(let k=0;k<n&&hist.length;k++){const h=hist.pop();S=h.S;last=h.last}
+  sel=null;targets=[];hintMv=null;draw();status();
+};
+document.getElementById('hint').onclick=()=>{
+  if(busy||over||S.t!=='w')return;
+  hintMv=bestMove(S,2);sel=null;targets=[];draw();
+};
+newGame();
+</script>
+</body>
+</html>
